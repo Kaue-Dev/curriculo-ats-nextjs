@@ -99,7 +99,8 @@ export function LightRays({
   const cycleDuration = Math.max(speed, 0.1)
 
   useEffect(() => {
-    setRays(createRays(count, cycleDuration))
+    const frame = requestAnimationFrame(() => setRays(createRays(count, cycleDuration)))
+    return () => cancelAnimationFrame(frame)
   }, [count, cycleDuration])
 
   return (

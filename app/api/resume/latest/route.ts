@@ -1,31 +1,10 @@
-export const runtime = "nodejs";
+import { proxyBackend } from "@/lib/backend-proxy";
 
-function getBackendUrl() {
-  return (process.env.BACKEND_URL || "http://localhost:3001").replace(/\/+$/, "");
+export const maxDuration = 150;
+
+export function GET(request: Request) {
+  const analysisId = new URL(request.url).searchParams.get("analysisId");
+  const query = new URLSearchParams();
+  if (analysisId) query.set("analysisId", analysisId);
+  return proxyBackend(request, "/resume/latest?" + query);
 }
-
-export async function GET(request: Request) {
-  const backendUrl = getBackendUrl();
-  const cookie = request.headers.get("cookie") || "";
-  const adminToken = request.headers.get("x-admin-token");
-
-  const upstreamResponse = await fetch(`${backendUrl}/resume/latest`, {
-    method: "GET",
-    headers: {
-      ...(cookie ? { cookie } : {}),
-      ...(adminToken ? { "x-admin-token": adminToken } : {}),
-    },
-  });
-
-  const contentType = upstreamResponse.headers.get("content-type") || "application/json";
-  const responseHeaders = new Headers();
-  responseHeaders.set("content-type", contentType);
-  const setCookie = upstreamResponse.headers.get("set-cookie");
-  if (setCookie) responseHeaders.set("set-cookie", setCookie);
-
-  return new Response(upstreamResponse.body, {
-    status: upstreamResponse.status,
-    headers: responseHeaders,
-  });
-}
-

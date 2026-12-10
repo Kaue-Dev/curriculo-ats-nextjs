@@ -1,72 +1,174 @@
-import { DepoimentsMarquee } from "@/components/custom/depoiments-marquee";
+import {
+  ArrowDownRight, ArrowRight, ArrowUp, ChevronDown, FileCheck2, FileText, ListChecks, ScanText,
+} from "lucide-react";
 import { ResumeEvaluator } from "@/components/custom/resume-evaluator";
-import { LightRays } from "@/components/ui/light-rays";
-import { NumberTicker } from "@/components/ui/number-ticker";
-import { ArrowRightIcon, CheckIcon, LockIcon } from "lucide-react";
-import Link from "next/link";
+import { ScoreGauge } from "@/components/custom/score-gauge";
+
+const navigation = [
+  { href: "#como-funciona", label: "Como funciona" },
+  { href: "#exemplo", label: "Exemplo de relatório" },
+  { href: "#duvidas", label: "Dúvidas" },
+];
+
+const steps = [
+  {
+    icon: FileText,
+    title: "Envie seu currículo",
+    description: "Selecione um PDF com texto selecionável ou um DOCX de até 5 MB.",
+  },
+  {
+    icon: ScanText,
+    title: "Veja o diagnóstico",
+    description: "A IA avalia a clareza do texto, a organização das seções e como você descreve suas experiências.",
+  },
+  {
+    icon: ListChecks,
+    title: "Saiba o que ajustar primeiro",
+    description: "Use as sugestões por seção para revisar o que mais faz diferença no seu currículo.",
+  },
+];
+
+const questions = [
+  {
+    title: "O que é ATS?",
+    answer: "ATS é a sigla em inglês para sistema de acompanhamento de candidaturas. Equipes de recrutamento usam esse software para organizar currículos e buscar informações relevantes durante a seleção.",
+  },
+  {
+    title: "O que significa a nota?",
+    answer: "É uma estimativa da IA baseada na clareza e na organização do texto extraído do currículo. Use a nota para orientar a revisão. Cada empresa pode usar critérios próprios na seleção.",
+  },
+  {
+    title: "Quais arquivos posso enviar?",
+    demoAnswer: "A demonstração aceita o PDF fictício disponibilizado na página. Ele permite testar a extração, o diagnóstico e o desbloqueio sem enviar informações pessoais.",
+    answer: "Você pode enviar um PDF com texto selecionável ou um arquivo DOCX de até 5 MB. Se o PDF veio de uma digitalização ou foto, exporte outra versão com texto selecionável ou use o DOCX original.",
+  },
+  {
+    title: "Por quanto tempo o relatório fica disponível?",
+    answer: "O texto extraído é processado pela nossa IA para gerar o relatório. Você pode consultar o resultado neste navegador por até 24 horas.",
+  },
+  {
+    title: "Como funcionam os créditos?",
+    demoAnswer: "O checkout desta demonstração libera créditos fictícios. Você pode gerar o relatório completo sem informar um cartão e sem pagar.",
+    answer: "A prévia é gratuita. Quando houver seções adicionais, o relatório mostra o preço e a quantidade de créditos do pacote disponível. A geração das seções adicionais usa um crédito após a confirmação da compra ou quando você escolhe usar um crédito do saldo. O saldo fica associado ao navegador usado na compra.",
+  },
+];
+
+function Brand() {
+  return (
+    <a href="#inicio" className="brand" aria-label="Currículo ATS, início">
+      <span className="brand-mark"><FileCheck2 size={20} aria-hidden="true" /></span>
+      <span>Currículo<span className="brand-accent"> ATS</span></span>
+    </a>
+  );
+}
 
 export default function Page() {
+  const portfolioDemo = process.env.PORTFOLIO_DEMO === "true";
   return (
-    <main className="relative overflow-hidden">
-      <header className="hidden lg:flex justify-center w-full border-b border-zinc-900 bg-zinc-950">
-        <div className="w-full max-w-7xl flex items-center justify-between p-4">
-          <div className="w-fit flex items-center gap-6">
-            <Link href="#">Como funciona</Link>
-            <Link href="#">Preços</Link>
-            <Link href="#">FAQ</Link>
-          </div>
-          <button className="bg-lime-300 text-zinc-950 font-bold px-4 py-2 rounded-lg flex items-center gap-2 cursor-pointer w-fit">
-            Analisar currículo
-            <ArrowRightIcon size={18} />
-          </button>
+    <>
+      <a className="skip-link" href="#input-cv">Pular para o envio do currículo</a>
+      <div id="inicio" aria-hidden="true" />
+      <header className="site-header">
+        <div className="shell header-inner">
+          <Brand />
+          <nav className="header-navigation" aria-label="Navegação principal">
+            {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
+          </nav>
+          <a className="button button-outline header-action" href="#input-cv">
+            <span className="header-action-full">Analisar currículo</span>
+            <span className="header-action-short">Analisar</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
         </div>
       </header>
-      <section className="relative z-10 w-full max-w-7xl mx-auto py-8 lg:py-0 h-auto lg:h-screen flex flex-col lg:flex-row items-center justify-center gap-8 px-4">
-        <div className="w-full flex flex-col gap-6">
-          <div className="bg-lime-300/15 text-lime-300 border border-lime-300/20 text-sm font-semibold px-4 py-2 w-fit rounded-full">IA + ANÁLISE ATS</div>
-          <h2 className="text-5xl font-black leading-14">
-            Seu currículo <span className="text-lime-300">passa</span> pelo <br /> filtro ou vai pro lixo?
-          </h2>
-          <p className="text-lg text-zinc-400">75% dos currículos são descartados antes de um humano ler. Nossa IA analisa seu currículo contra os sistemas ATS e mostra exatamente o que corrigir.</p>
-          <Link href="#input-cv" className="bg-lime-300 text-zinc-950 font-bold px-6 py-3 rounded-lg flex items-center gap-2 cursor-pointer w-fit">
-            Analisar grátis agora
-            <ArrowRightIcon size={18} />
-          </Link>
-          <ul className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
-            <li className="text-sm text-zinc-400 flex items-center gap-1"><CheckIcon size={16} /> Sem cadastro</li>
-            <li className="text-sm text-zinc-400 flex items-center gap-1"><CheckIcon size={16} /> Resultado em segundos</li>
-            <li className="text-sm text-zinc-400 flex items-center gap-1"><CheckIcon size={16} /> Relatório base gratuito</li>
-          </ul>
-        </div>
-        <div className="w-full hidden lg:block">
-          <DepoimentsMarquee />
-        </div>
-      </section>
-      <section className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-center justify-center gap-8 px-4 py-10">
-        <div className="flex items-center">
-          <span className="text-6xl">+</span>
-          <NumberTicker
-            value={27}
-            className="text-8xl font-medium tracking-tighter whitespace-pre-wrap text-zinc-50"
-          />
-        </div>
-      </section>
-      <section id="input-cv" className="relative z-10 w-full max-w-7xl mx-auto flex flex-col items-center justify-center gap-8 px-4 py-25 mb-50">
-        <div className="text-center">
-          <p className="text-sm text-lime-300 font-bold tracking-wider mb-2">COMECE AGORA</p>
-          <h2 className="text-3xl font-bold mb-4">Análise seu currículo gratuitamente</h2>
-          <div className="flex items-center justify-center gap-2">
-            <div className="bg-zinc-900/50 text-zinc-400 font-semibold border border-zinc-800/70 text-xs px-4 py-2 w-fit rounded-full tracking-wider">PDF</div>
-            <div className="bg-zinc-900/50 text-zinc-400 font-semibold border border-zinc-800/70 text-xs px-4 py-2 w-fit rounded-full tracking-wider">DOCX</div>
-          </div>
-        </div>
-        <ResumeEvaluator />
-        <p className="text-sm text-zinc-400 flex items-center gap-2">
-          <LockIcon size={16} /> Seus dados são utilizados apenas para gerar o relatório e deletados em até 24h.
-        </p>
-      </section>
 
-      <LightRays />
-    </main>
-  )
+      <main>
+        <ResumeEvaluator portfolioDemo={portfolioDemo} intro={
+          <div className="hero-intro">
+            <p className="hero-kicker"><span /> {portfolioDemo ? "Demonstração de portfólio" : "Análise gratuita, sem cadastro"}</p>
+            <h1>Prepare seu currículo <em>para sistemas ATS</em></h1>
+            <p className="hero-description">
+              {portfolioDemo
+                ? "Teste a avaliação com um currículo fictício. As sugestões são geradas pelo Gemini e o desbloqueio usa um checkout simulado."
+                : "Receba uma nota estimada e descubra como deixar suas experiências e habilidades mais claras para processos seletivos."}
+            </p>
+            <a className="text-link hero-link" href="#exemplo">
+              Ver exemplo de relatório <ArrowDownRight size={18} aria-hidden="true" />
+            </a>
+          </div>
+        } />
+
+        <section id="como-funciona" className="how-section section-anchor" aria-labelledby="how-title">
+          <div className="shell">
+            <header className="section-heading">
+              <h2 id="how-title">Como funciona</h2>
+            </header>
+            <div className="steps-grid">
+              {steps.map(({ icon: Icon, title, description }, index) => (
+                <article key={title} className="step-card">
+                  <div className="step-icon"><Icon size={22} aria-hidden="true" /></div>
+                  <h3>{title}</h3>
+                  <p>{portfolioDemo && index === 0 ? "Use o PDF fictício disponibilizado na demonstração para começar." : description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="exemplo" className="example-section section-anchor" aria-labelledby="example-title">
+          <div className="shell example-grid">
+            <div className="example-intro">
+              <h2 id="example-title">Veja como é o relatório</h2>
+              <p>Além da nota, você encontra sugestões específicas para melhorar cada parte do currículo.</p>
+              <a className="button button-light" href="#input-cv">
+                Analisar meu currículo <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+            <article className="example-card" aria-label="Relatório de um currículo fictício">
+              <div className="example-card-header">
+                <span className="document-label"><FileText size={17} aria-hidden="true" /> Currículo de analista de operações</span>
+                <span className="label label-muted">Exemplo fictício</span>
+              </div>
+              <div className="example-overview">
+                <ScoreGauge score={78} />
+                <div>
+                  <p className="report-label">Nota estimada</p>
+                  <p>O currículo tem seções claras. Detalhar o impacto das experiências deixa o perfil mais fácil de avaliar.</p>
+                </div>
+              </div>
+              <div className="example-tip">
+                <h3><ListChecks size={17} aria-hidden="true" /> Uma ação sugerida</h3>
+                <p>Inclua um resultado mensurável ao descrever uma atividade.</p>
+                <p><strong>Exemplo</strong> · Se for verdadeiro, escreva “Reduzi o tempo de conferência de pedidos em 20%”.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="duvidas" className="faq-section section-anchor" aria-labelledby="faq-title">
+          <div className="shell faq-grid">
+            <h2 id="faq-title">Dúvidas frequentes</h2>
+            <div className="faq-list">
+              {questions.map(({ title, answer, demoAnswer }) => (
+                <details key={title} className="disclosure faq-item">
+                  <summary>{title} <ChevronDown size={18} aria-hidden="true" /></summary>
+                  <p>{portfolioDemo && demoAnswer ? demoAnswer : answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="shell footer-inner">
+          <Brand />
+          <nav aria-label="Navegação do rodapé">
+            {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
+          </nav>
+          <a className="text-link" href="#input-cv">Enviar currículo <ArrowUp size={16} aria-hidden="true" /></a>
+        </div>
+      </footer>
+    </>
+  );
 }
